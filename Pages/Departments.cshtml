@@ -1,0 +1,24 @@
+﻿@page
+@model CompanyWeb.Pages.DepartmentsModel
+@{
+    ViewData["Title"] = "Departments";
+} 
+
+<h2>@ViewData["Title"]</h2>
+<br />
+<table class="table table-bordered">
+    <thead>
+        <tr class="table-success">
+            <th>ID</th>
+            <th>Name</th>
+        </tr>
+    </thead>
+    <tbody class="table-group-divider">
+        @foreach(var dep in Model.Departments!){
+            <tr>
+                <td>@dep.DepartmentId</td>
+                <td>@dep.DepartmentName</td>
+            </tr>
+        }
+    </tbody>
+</table>

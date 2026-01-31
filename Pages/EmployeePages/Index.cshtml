@@ -1,0 +1,49 @@
+@page
+@model CompanyWeb.Pages.EmployeePages.IndexModel
+
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<h1>@ViewBag.Title</h1>
+
+<p>
+    <a class="btn btn-success" asp-page="Create">Create New</a>
+</p>
+<table class="table table-bordered">
+    <thead>
+        <tr class="table-success">
+            <th>
+                @Html.DisplayNameFor(model => model.Employee[0].EmployeeId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Employee[0].FirstName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Employee[0].LastName)
+            </th>
+            <th>Options</th>
+        </tr>
+    </thead>
+    <tbody class="table-group-divider">
+        @foreach (var item in Model.Employee)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(model => item.EmployeeId)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.FirstName)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.LastName)
+                </td>                
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.EmployeeId" class="btn btn-sm btn-outline-success">Edit</a> 
+                    <a asp-page="./Details" asp-route-id="@item.EmployeeId" class="btn btn-sm btn-outline-secondary">Details</a> 
+                    <a asp-page="./Delete" asp-route-id="@item.EmployeeId" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
